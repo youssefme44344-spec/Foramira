@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amira ❤️</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #080607;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  h1 {
+    color: #ff2448;
+    font-size: clamp(28px, 7vw, 43px);
+    text-shadow: 0 0 20px #ff003c;
+    margin-bottom: 20px;
+  }
+
+  .date {
+    letter-spacing: 6px;
+    color: #ff8a9e;
+    margin-bottom: 24px;
+  }
+
+  .message {
+    max-width: 470px;
+    font-size: 17px;
+    line-height: 2;
+    color: #f3dfe3;
+    margin-bottom: 32px;
+  }
+
+  button {
+    background: linear-gradient(135deg, #ff2448, #8c001d);
+    border: 1px solid #ff8a9e;
+    border-radius: 40px;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    box-shadow: 0 0 25px rgba(255, 0, 60, 0.53);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 32px rgba(255, 0, 60, 0.75);
+  }
+
+  #second {
+    animation: fade 1.2s ease forwards;
+  }
+
+  .subtitle {
+    color: #ff9aaa;
+    margin-bottom: 10px;
+  }
+
+  .heart-art {
+    width: min(96vw, 520px);
+    height: 420px;
+    position: relative;
+    margin: 16px auto;
+  }
+
+  #heartCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .amira {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #ffffff;
+    text-shadow: 0 0 10px #ff003c, 0 0 30px #ff003c;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .final {
+    color: #ffb4c0;
+    font-size: 18px;
+    line-height: 2;
+    margin-top: 16px;
+  }
+
+  .final-name {
+    display: inline-block;
+    font-size: 30px;
+    color: #ff2448;
+    margin: 4px 0;
+  }
+
+  .song-badge {
+    margin-top: 14px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #ff9aaa;
+    opacity: 0.9;
+  }
+
+  .audio-toggle {
+    margin-top: 14px;
+    background: rgba(255, 36, 72, 0.16);
+    border: 1px solid rgba(255, 138, 158, 0.55);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffd6de;
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .audio-toggle:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 36, 72, 0.28);
+  }
+
+  .floating {
+    position: fixed;
+    bottom: -30px;
+    color: #ff1744;
+    text-shadow: 0 0 12px #ff0000;
+    animation: up linear forwards;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #ytPlayerContainer {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    left: -9999px;
+    top: -9999px;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes up {
+    to {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="ytPlayerContainer" aria-hidden="true">
+  <div id="ytPlayer"></div>
+</div>
+
+<audio id="bgMusic" src="Wael Kfoury - Law Hobna Ghalta.mp3" preload="auto"></audio>
+
+<section class="page" id="first">
+  <div class="date">03 · 12 · 2026</div>
+  <h1>3rd of December ♡</h1>
+
+  <div class="message">
+    To my special Amira... ❤️<br><br>
+    Some dates become memories,
+    and some people become a beautiful part
+    of our lives.<br><br>
+    I wish I could put into words
+    how special you are to me.<br><br>
+    Today, tomorrow and always,
+    you have a special place in my heart.
+  </div>
+
+  <button type="button" onclick="openHeart()">
+    Open My Heart ❤️
+  </button>
+</section>
+
+<section class="page hidden" id="second">
+  <h1>أحبك بكل لغات العالم</h1>
+  <p class="subtitle">One heart. One name. Endless love.</p>
+
+  <div class="heart-art">
+    <canvas id="heartCanvas"></canvas>
+    <div class="amira">AMIRA</div>
+  </div>
+
+  <div class="final">
+    Thousands of words, hundreds of languages...<br>
+    But my heart has only one name.<br>
+    <strong class="final-name">AMIRA ♥</strong><br>
+    Forever special.
+  </div>
+
+  <div class="song-badge">♪ Wael Kfoury — Law Hobna Ghalta</div>
+  <button type="button" class="audio-toggle" id="audioToggleBtn" onclick="toggleAudioPlayback()">
+    Pause Music ⏸
+  </button>
+</section>
+
+<script>
+const rawWords = [
+  "I LOVE YOU", "JE T'AIME", "أحبك", "TI AMO",
+  "TE AMO", "ICH LIEBE DICH", "SENI SEVIYORUM",
+  "EU TE AMO", "愛してる", "사랑해", "我爱你",
+  "Я ТЕБЯ ЛЮБЛЮ", "TE QUIERO", "TE IUBESC",
+  "TË DUA", "MAHAL KITA", "NAKUPENDA",
+  "KOCHAM CIĘ", "IK HOU VAN JOU",
+  "JAG ÄLSKAR DIG", "VOLIM TE", "AMO-TE",
+  "Σ' ΑΓΑΠΩ", "ฉันรักคุณ", "دوستت دارم",
+  "MINÄ RAKASTAN SINUA", "MI AMAS VIN",
+  "OBICHAM TE", "S'AGAPO", "MOHABBAT KARTAA HOON",
+  "MAIN TUMSE PYAR KARTA HOON",
+  "ANA UHIBBUK", "NJIYAKUNDA",
+  "NDIKUKONDA", "WǑ ÀI NǏ",
+  "NGIYAKUTHANDA", "KE A GO RATA",
+  "TI AMO TANTO", "TE QUIERO MUCHO",
+  "YA LYUBLYU TEBYA", "TE ADORO",
+  "JE T'ADORE", "MILUJI TE",
+  "JA CIĘ KOCHAM", "MÁM TĚ RÁD",
+  "TI AMO MOLTO", "SUKI DESU",
+  "SARANGHAEYO", "WO AI NI",
+  "ANA BAHIBBUK", "TU ME PLAIS",
+  "ILY", "LOVE YOU FOREVER",
+  "TE QUIERO SIEMPRE", "ES TEVI MĪLU",
+  "MAITSE", "AKU CINTA KAMU",
+  "UA HERE AU IA OE", "AISHITERU",
+  "MO KANṢẸ", "MAHAL NA MAHAL KITA"
+];
+
+const words = [...new Set(rawWords)];
+const START_SECONDS = 80;
+const YT_VIDEO_ID = "hedls7Tavbg";
+
+let ytPlayer = null;
+let ytApiReady = false;
+let pendingYtStart = false;
+let ytActive = false;
+
+let fallbackMelodyTimer = null;
+let fallbackAudioCtx = null;
+let isMusicPlaying = false;
+
+function updateAudioButtonLabel() {
+  const btn = document.getElementById("audioToggleBtn");
+  if (!btn) return;
+  btn.textContent = isMusicPlaying ? "Pause Music ⏸" : "Play Music ▶";
+}
+
+function heartPoint(t) {
+  return {
+    x: 16 * Math.pow(Math.sin(t), 3),
+    y: -(
+      13 * Math.cos(t) -
+      5 * Math.cos(2 * t) -
+      2 * Math.cos(3 * t) -
+      Math.cos(4 * t)
+    )
+  };
+}
+
+function drawHeart() {
+  const canvas = document.getElementById("heartCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!width || !height) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const cx = width / 2;
+  const cy = height / 2 + 6;
+  const scale = Math.min(width / 38, height / 36);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const total = words.length;
+  for (let i = 0; i < total; i++) {
+    const t = (i / total) * Math.PI * 2;
+    const p = heartPoint(t);
+    const x = cx + p.x * scale;
+    const y = cy + p.y * scale;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.font = "bold 9.5px Georgia";
+    ctx.shadowColor = "#ff003c";
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = i % 2 === 0 ? "#ff3156" : "#ffa6b6";
+    ctx.fillText(words[i], 0, 0);
+    ctx.restore();
+  }
+}
+
+function startFallbackMelody() {
+  if (fallbackMelodyTimer !== null) return;
+
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    fallbackAudioCtx = fallbackAudioCtx || new AudioContextClass();
+    if (fallbackAudioCtx.state === "suspended") {
+      fallbackAudioCtx.resume().catch(() => {});
+    }
+
+    const chordProgression = [
+      [293.66, 349.23, 440.00],
+      [233.08, 293.66, 349.23],
+      [196.00, 233.08, 293.66],
+      [220.00, 277.18, 329.63]
+    ];
+
+    let step = 0;
+
+    const playStep = () => {
+      if (!fallbackAudioCtx || fallbackAudioCtx.state === "closed") return;
+      if (fallbackAudioCtx.state === "suspended") {
+        fallbackAudioCtx.resume().catch(() => {});
+      }
+
+      const now = fallbackAudioCtx.currentTime;
+      const chord = chordProgression[Math.floor(step / 4) % chordProgression.length];
+      const noteFreq = chord[step % chord.length];
+
+      const oscMain = fallbackAudioCtx.createOscillator();
+      const oscWarm = fallbackAudioCtx.createOscillator();
+      const gainNode = fallbackAudioCtx.createGain();
+
+      oscMain.type = "sine";
+      oscMain.frequency.setValueAtTime(noteFreq, now);
+
+      oscWarm.type = "triangle";
+      oscWarm.frequency.setValueAtTime(noteFreq * 0.5, now);
+
+      gainNode.gain.setValueAtTime(0.0001, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.045, now + 0.18);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+      oscMain.connect(gainNode);
+      oscWarm.connect(gainNode);
+      gainNode.connect(fallbackAudioCtx.destination);
+
+      oscMain.start(now);
+      oscWarm.start(now);
+      oscMain.stop(now + 1.2);
+      oscWarm.stop(now + 1.2);
+
+      step++;
+    };
+
+    ytActive = false;
+    isMusicPlaying = true;
+    updateAudioButtonLabel();
+    playStep();
+    fallbackMelodyTimer = setInterval(playStep, 650);
+  } catch (_) {}
+}
+
+function stopFallbackMelody() {
+  if (fallbackMelodyTimer !== null) {
+    clearInterval(fallbackMelodyTimer);
+    fallbackMelodyTimer = null;
+  }
+  if (fallbackAudioCtx && fallbackAudioCtx.state !== "closed") {
+    try {
+      fallbackAudioCtx.close().catch(() => {});
+    } catch (_) {}
+    fallbackAudioCtx = null;
+  }
+}
+
+function loadYouTubeIFrameAPI() {
+  if (window.YT && window.YT.Player) {
+    ytApiReady = true;
+    initYouTubePlayer();
+    return;
+  }
+  if (document.getElementById("yt-iframe-api")) return;
+
+  const tag = document.createElement("script");
+  tag.id = "yt-iframe-api";
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+}
+
+window.onYouTubeIframeAPIReady = function () {
+  ytApiReady = true;
+  initYouTubePlayer();
+};
+
+function initYouTubePlayer() {
+  if (ytPlayer || !window.YT || !window.YT.Player) return;
+
+  ytPlayer = new window.YT.Player("ytPlayer", {
+    height: "1",
+    width: "1",
+    videoId: YT_VIDEO_ID,
+    playerVars: {
+      start: START_SECONDS,
+      autoplay: 0,
+      controls: 0,
+      rel: 0,
+      modestbranding: 1,
+      playsinline: 1
+    },
+    events: {
+      onReady: () => {
+        if (pendingYtStart) {
+          playYouTubeFrom120();
+        }
+      },
+      onStateChange: (event) => {
+        if (!window.YT || !window.YT.PlayerState) return;
+        if (event.data === window.YT.PlayerState.PLAYING) {
+          pendingYtStart = false;
+          ytActive = true;
+          isMusicPlaying = true;
+          stopFallbackMelody();
+          const audio = document.getElementById("bgMusic");
+          if (audio && !audio.paused) {
+            audio.pause();
+          }
+          updateAudioButtonLabel();
+        } else if (event.data === window.YT.PlayerState.PAUSED) {
+          if (ytActive) {
+            isMusicPlaying = false;
+            updateAudioButtonLabel();
+          }
+        }
+      },
+      onError: () => {
+        ytActive = false;
+        if (isMusicPlaying || pendingYtStart) {
+          startLocalOrFallbackAudio();
+        }
+      }
+    }
+  });
+}
+
+function playYouTubeFrom120() {
+  pendingYtStart = true;
+  loadYouTubeIFrameAPI();
+
+  if (ytPlayer && typeof ytPlayer.seekTo === "function" && typeof ytPlayer.playVideo === "function") {
+    try {
+      ytPlayer.seekTo(START_SECONDS, true);
+      ytPlayer.playVideo();
+    } catch (_) {
+      startLocalOrFallbackAudio();
+    }
+  }
+}
+
+function startLocalOrFallbackAudio() {
+  const audio = document.getElementById("bgMusic");
+  if (!audio) {
+    startFallbackMelody();
+    return;
+  }
+
+  let settled = false;
+
+  const triggerFallbackIfNeeded = () => {
+    if (!settled && !ytActive && (audio.paused || audio.error)) {
+      startFallbackMelody();
+    }
+  };
+
+  const seekAndPlay = () => {
+    if (ytActive) return;
+    try {
+      audio.currentTime = START_SECONDS;
+    } catch (_) {}
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          settled = true;
+          isMusicPlaying = true;
+          updateAudioButtonLabel();
+          stopFallbackMelody();
+        })
+        .catch(() => {
+          startFallbackMelody();
+        });
+    } else if (!audio.paused) {
+      settled = true;
+      isMusicPlaying = true;
+      updateAudioButtonLabel();
+      stopFallbackMelody();
+    } else {
+      startFallbackMelody();
+    }
+  };
+
+  audio.addEventListener("error", () => {
+    if (!ytActive) startFallbackMelody();
+  }, { once: true });
+
+  audio.addEventListener("playing", () => {
+    settled = true;
+    isMusicPlaying = true;
+    updateAudioButtonLabel();
+    stopFallbackMelody();
+  }, { once: true });
+
+  audio.addEventListener("pause", () => {
+    if (!ytActive && fallbackMelodyTimer === null) {
+      isMusicPlaying = false;
+      updateAudioButtonLabel();
+    }
+  });
+
+  if (audio.readyState >= 1) {
+    seekAndPlay();
+  } else {
+    audio.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+    audio.load();
+    const immediatePromise = audio.play();
+    if (immediatePromise && typeof immediatePromise.catch === "function") {
+      immediatePromise.catch(() => {
+        if (!ytActive) startFallbackMelody();
+      });
+    }
+    setTimeout(triggerFallbackIfNeeded, 1200);
+  }
+}
+
+function startSongAt120() {
+  playYouTubeFrom120();
+  setTimeout(() => {
+    if (!ytActive) {
+      startLocalOrFallbackAudio();
+    }
+  }, 600);
+}
+
+function toggleAudioPlayback() {
+  const audio = document.getElementById("bgMusic");
+
+  if (isMusicPlaying) {
+    pendingYtStart = false;
+    if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+      try {
+        ytPlayer.pauseVideo();
+      } catch (_) {}
+    }
+    if (audio && !audio.paused) {
+      audio.pause();
+    }
+    stopFallbackMelody();
+    ytActive = false;
+    isMusicPlaying = false;
+    updateAudioButtonLabel();
+  } else {
+    if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+      try {
+        ytActive = true;
+        ytPlayer.playVideo();
+        isMusicPlaying = true;
+        updateAudioButtonLabel();
+        return;
+      } catch (_) {}
+    }
+    if (audio && audio.readyState >= 1 && !audio.error) {
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          isMusicPlaying = true;
+          updateAudioButtonLabel();
+        }).catch(() => {
+          startFallbackMelody();
+        });
+        return;
+      }
+    }
+    startFallbackMelody();
+  }
+}
+
+function openHeart() {
+  startSongAt120();
+
+  const first = document.getElementById("first");
+  const second = document.getElementById("second");
+
+  if (first) first.classList.add("hidden");
+  if (second) second.classList.remove("hidden");
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  requestAnimationFrame(() => {
+    drawHeart();
+  });
+}
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "floating";
+  h.textContent = "♥";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (12 + Math.random() * 22) + "px";
+  const duration = 5 + Math.random() * 5;
+  h.style.animationDuration = duration + "s";
+
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), duration * 1000 + 200);
+}
+
+setInterval(createHeart, 550);
+
+window.addEventListener("resize", () => {
+  const second = document.getElementById("second");
+  if (second && !second.classList.contains("hidden")) {
+    requestAnimationFrame(drawHeart);
+  }
+});
+
+loadYouTubeIFrameAPI();
+</script>
+
+</body>
+</html>
